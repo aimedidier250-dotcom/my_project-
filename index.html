@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#164e3b"><meta name="description" content="A simple offline-friendly cooperative management app">
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"><title>Co-op Ledger</title>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><div class="brand"><span class="brand-mark">C</span><span><b>Co-op Ledger</b><small>Cooperative workspace</small></span></div>
+    <div class="coop-label">YOUR COOPERATIVE</div><div class="coop-name" id="coopName">NEXTGEN_DEV</div>
+    <nav id="nav"><button class="nav-item active" data-page="overview">⌂ <span>Overview</span></button><button class="nav-item" data-page="members">♙ <span>Members</span></button><button class="nav-item" data-page="finance">▤ <span>Finance</span></button><button class="nav-item" data-page="meetings">▦ <span>Meetings</span></button><button class="nav-item" data-page="projects">◇ <span>Projects</span></button><button class="nav-item" data-page="ideas">✳ <span>Issues & ideas</span></button></nav>
+    <div class="sidebar-bottom"><div class="sync"><i></i><span><b id="syncTitle">Loading app…</b><small id="syncSub">Checking Supabase connection</small></span></div><button class="nav-item" data-page="settings">⚙ <span>Settings</span></button></div>
+  </aside>
+  <main><header class="topbar"><button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button><div class="crumb">Cooperative <span>/</span> <b id="pageTitle">Overview</b></div><div class="top-actions"><span id="roleLabel" class="role-pill">● Member view</span><button id="userBadge" class="avatar" title="Access preview">M</button></div></header>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+<nav class="mobile-nav"><button data-page="overview"><span>⌂</span>Home</button><button data-page="members"><span>♙</span>Members</button><button data-page="finance"><span>▤</span>Finance</button><button data-page="projects"><span>◇</span>Projects</button><button data-page="ideas"><span>✳</span>Ideas</button></nav>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">NEW RECORD</div><h2 id="modalTitle">Add record</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><div id="modalFields" class="fields"></div><div class="modal-actions"><button class="btn quiet" value="cancel">Cancel</button><button class="btn primary" id="saveBtn" value="default">Save record</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>setTimeout(()=>{const title=document.getElementById('syncTitle');const sub=document.getElementById('syncSub');if(title&&title.textContent==='Loading app…'){title.textContent='App script not running';sub.textContent='app.js did not initialize; check the served app files'}},6000);setTimeout(()=>{const title=document.getElementById('syncTitle');const sub=document.getElementById('syncSub');if(title&&title.textContent==='Loading cooperative data…'){title.textContent='Startup still waiting';sub.textContent='The loaded app code did not finish; check its build version and network requests'}},25000);</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script defer src="supabase/config.js"></script><script defer src="supabase/client.js"></script><script defer src="supabase/data-sync.js"></script>
+<script defer src="app.js"></script>
+</body></html>
